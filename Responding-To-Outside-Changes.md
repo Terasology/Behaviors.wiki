@@ -56,7 +56,7 @@ The below example shows a simple tree which checks whether the entity's health i
         {
           condition: {
             componentPresent: "Core:Health",
-            values: ["currentHealth < 15"]
+            values: ["V currentHealth < 15"]
           }
         },
         {
@@ -86,7 +86,7 @@ A guard can be used on its own in a selector. This is the same example as the ab
     {
       guard: {
         componentPresent: "Core:Health",
-        values: ["currentHealth < 15"],
+        values: ["V currentHealth < 15"],
         child: { log: {message: "I'm injured!" }}
       }
     },
