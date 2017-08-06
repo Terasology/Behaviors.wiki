@@ -40,4 +40,4 @@ An in-depth look at Actions, Decorators and how to use them is here: [Action Nod
 
 
 ## A note on state
-In order to save on RAM and some processor cycles, some nodes (notably Actions and Decorators) are created only once per behavior tree, and are stateless in nature - the state *needs to be stored at the Actor*. More on this [here](Action-Nodes-Decorators#LINK-TO-STATE).  
+In order to save on RAM and some processor cycles, some nodes (notably Actions and Decorators) are created only once per behavior tree, and are stateless in nature - the state *needs to be stored at the Actor*. More on this [here](Action-Nodes-Decorators#important-note-on-state---if-youre-creating-your-own-actions-read).  

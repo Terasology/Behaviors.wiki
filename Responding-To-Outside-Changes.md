@@ -28,14 +28,20 @@ ConditionAction is a leaf node - it doesn't have any children. Its `name` for tr
 - `componentPresent` specifies a Component which needs to be present on the Entity in order for the condition to hold
 - `componentAbsent`  (you guessed it) specifies a Component which needs to be absent from the Entity in order for the condition to hold
 - `values`           - specifies an array of conditions that need to be true on the fields of the Component for the condition to hold.
-  - the format is: `[<condition-1>, <condition-2>, .. <condition-n>]` where every condition is of this format: `fieldName operator valueToCheckAgainst`
+  - the format is: `[<condition-1>, <condition-2>, .. <condition-n>]` where every condition is of this format: `type fieldName operator valueToCheckAgainst`
+  - The first parameter - `type` - has the following options:
+    - `V` - [V]alue - denotes the `valueToCheckAgainst` parameter is a plain value
+    - `F` - [F]ield - denotes the `valueToCheckAgainst` parameter is the name of another field in the component
+    - `N` - [N]one -  denotes no `valueToCheckAgainst` is specified - useful in checks where a second value wouldn't be meaningful.    
   - Different data types support different operations specified by the `operator`:
     - `< > <= >= = == != !` - numbers (float, int, double, long, short, etc.)
     - `== != = !` - Strings and booleans
     - `!` and `=` is just shorthand notation for `!=` and `==` respectively.
+    - `empty`, `nonEmpty`, `null` and `exists`: for use on nullable Objects (the `empty` checks are Collection specific)
   - some examples:
-    - `["currentHealth < 15"]` checks whether the currentHealth field is under 15
-    - `["isEnraged = false", "enrageCooldown = 0"]` checks preconditions for a fictional 'Enrage' ability the actor might want to do.
+    - `["F currentHealth < maxHealth"]` checks whether the currentHealth field is under maxHealth, e.g. the entity is damaged.
+    - `["V isEnraged = false", "V enrageCooldown = 0"]` checks preconditions for a fictional 'Enrage' ability the actor might want to do.
+    - `["N enemiesInRange nonEmpty"]` - checks whether at least one enemy is in range (assuming the `enemiesInRange` field is a Collection)
 
 ### Example usage:
 A `condition` will typically be used in a `sequence`. In a sequence, if placed before some action nodes, it can ensure certain conditions were met before executing a further action. Placing this encompassing `sequence` in a `dynamic` selector leads to easy branching behavior - the `condition` at the beginning of the sequence tells the tree whether to go further into the sequence or not.
