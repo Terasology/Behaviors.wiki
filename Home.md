@@ -1,6 +1,6 @@
 Welcome to the wiki accompanying the Behaviors module of Terasology.
 
-If you want to skip straight to giving your entities behavior, go to the [Quick Start](Quick-Start) page.
+If you're a newcomer or you want to skip straight to giving your entities behavior, go to the [Quick Start](Quick-Start) page.
 
 
 ## Contents

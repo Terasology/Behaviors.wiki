@@ -91,7 +91,7 @@ More on this here: [Responding to outside changes](Responding-to-Outside-Changes
 
 `SUCCESS`: as soon as a child finishes `SUCCESS`.
 
-`FAILURE`: when all children finished with `FAILURE`.
+`FAILURE`: when all children have finished with `FAILURE`.
 
 ### Parallel `parallel`
 All children are evaluated in parallel.

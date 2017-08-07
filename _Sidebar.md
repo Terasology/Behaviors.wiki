@@ -3,7 +3,7 @@ Contents:
 - [Quick Start](Quick-Start)
 - [Building a Behavior tree](Building-a-Behavior-Tree)
 - [Tree Nodes - in general](Tree-Nodes)
-  - [Control Flow Nodes](Flow-Control-Nodes)
+  - [Control Flow Nodes](Control-Flow-Nodes)
   - [Action Nodes & Decorators](Action-Nodes-Decorators)
 - [Responding to outside changes](Responding-to-Outside-Changes)
 - [A high-level overview of the Behavior system](High-Level-Overview)

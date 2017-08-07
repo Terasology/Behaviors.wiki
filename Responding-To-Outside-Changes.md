@@ -72,9 +72,6 @@ The below example shows a simple tree which checks whether the entity's health i
 
 ```
 
-
-
-
 ### Guard
 An special version of a `condition` is `guard`. Guard functions like a condition, but it is a Decorator, and the underlying condition logic decides whether the child gets run or not. This can be handy for clarity with simpler branches - if you don't want `sequence`s for every little condition check.  
 

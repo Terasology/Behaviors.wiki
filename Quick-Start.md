@@ -11,7 +11,7 @@ To specify the behavior tree your entity will use, go into its `.prefab` file, a
 The correct format is:
 ```json
 "Behavior" : {
-    "tree" : "<package>:<behavior>"
+    "tree" : "<module>:<behavior>"
 }
 ```
 
