@@ -144,7 +144,7 @@ Repeats the child node forever. Useful when controlled by overarching logic, els
 `RUNNING`: Forever.
 
 
-### Timer `timer`
+### Timeout `timeout`
 *Properties*: `time` : float, in seconds
 
 Runs the child (decorated node) for a set amount of time.
