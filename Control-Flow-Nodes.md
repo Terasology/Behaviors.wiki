@@ -20,7 +20,7 @@ Here's a reference of the logic nodes with their respective functions:
   - [Counter](#counter-counter)
   - [Invert](#invert-invert)
   - [Loop](#loop-loop)
-  - [Timer](#timer-timer)
+  - [Timeout](#timeout-timeout)
 
 
 
