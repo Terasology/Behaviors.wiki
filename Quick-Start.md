@@ -1,6 +1,6 @@
 This page serves as a super quick summary of the main points of the Behavior system. The details of each part are detailed on their respective pages (check out the menu on the right).
 
-For the purposes of this tutorial we'll assume you have an entity / creature you want to bring to life. If you don't, check out [this tutorial](https://github.com/Terasology/TutorialAssetSystem/wiki/Add-a-creature) to learn how to create one.
+For the purposes of this tutorial we'll assume you have an entity / creature you want to bring to life. If you don't, check out [this tutorial](https://github.com/Terasology/TutorialAssetSystem/wiki/Add-New-Creature) to learn how to create one.
 
 <img-BT-example-structure>
 
