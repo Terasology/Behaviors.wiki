@@ -35,7 +35,7 @@ If you create your own `.behavior` file, you don't need to reference the module 
 }
 ```
 
-A curated list of pre-made behaviors can be found [here](Premade-Behaviors-and-Nodes).
+A curated list of pre-made behaviors can be found [here](Pre-made-Behaviors-and-Nodes).
 
 ## Groups
 

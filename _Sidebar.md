@@ -8,5 +8,5 @@ Contents:
    - [Groups](Groups)
    - [Responding to outside changes](Responding-to-Outside-Changes)
 - [Building a Behavior tree](Building-a-Behavior-Tree)
-- [Pre-made Behaviors and Nodes: a curated list](Premade-Behaviors-and-Nodes)
+- [Pre-made Behaviors and Nodes](Pre-made-Behaviors-and-Nodes)
 
