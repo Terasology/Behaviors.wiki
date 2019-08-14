@@ -2,8 +2,6 @@
 Any given behavior tree is specified as a JSON asset in the module's `assets/behaviors` folder, with the `.behavior` extension.
 
 
-<folder structure img?>
-
 To create a new tree, just create a `<name>.behavior` file in your module's  `assets/behaviors` folder and open it in your favorite editor.
 
 
@@ -11,7 +9,7 @@ To create a new tree, just create a `<name>.behavior` file in your module's  `as
 The actual tree definition files have a very simple structure: essentially, the `.behavior` file only represents the definition of the root (top-most) TreeNode, with all of its children / arguments, recursively.
 
 ### Nodes - the building blocks
-Every TreeNode is required to have a `name`. That name is pre-defined for the logic / flow control nodes and some special nodes - a reference of which is [here](Flow-Control-Nodes) - and every Action and Decorator node has its name specified by the `name` field in its `BehaviorAction` annotation - more on that [here](Nodes-In-General).
+Every TreeNode is required to have a `name`. That name is pre-defined for the logic / flow control nodes and some special nodes - a reference of which is [here](Flow-Control-Nodes) - and every Action and Decorator node has its name specified by the `name` field in its `BehaviorAction` annotation - more on that [here](Tree-Nodes).
 
 This `name` represents any and every Node in the JSON defining the tree.   
 
@@ -94,7 +92,7 @@ is virtually identical to this:
 }
 ```
 
-Personally, I prefer the variant without quotes as it's a bit more readable and less 'boilerplate-y', but both variants are possible.
+The variant without quotes is a bit more readable and less 'boilerplate-y', but both variants are possible.
 
 *However*, the canonical - quote-infested - version is the only one 100% officially supported, so if you run into issues with the tree file loading, it is a good idea to try if the issue persists with a canonical JSON version of the same tree.
 
@@ -103,4 +101,4 @@ One very handy tool for converting the terse version into canonical JSON is [YAM
 
 
 ## Examples
-You can see examples of behavior trees in action in the [TutorialBehaviors](TutorialBehaviors/behaviors) or [WildAnimals](CURRENT LINK) repositories.
+You can find examples of behavior trees in action [here](Pre-made-Behaviors-and-Nodes).
