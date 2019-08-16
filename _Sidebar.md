@@ -9,4 +9,5 @@ Contents:
    - [Responding to outside changes](Responding-to-Outside-Changes)
 - [Building a Behavior tree](Building-a-Behavior-Tree)
 - [Pre-made Behaviors and Nodes](Pre-made-Behaviors-and-Nodes)
+- [Step-by-Step Tutorial](Step-By-Step-Tutorial)
 

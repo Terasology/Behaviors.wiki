@@ -14,3 +14,4 @@ If you're a newcomer or you want to skip straight to giving your entities behavi
    3. [Responding to outside changes](Responding-to-Outside-Changes)
 3. [Building a Behavior tree](Building-a-Behavior-Tree)
 4. [Pre-made Behaviors and Nodes](Pre-made-Behaviors-and-Nodes)
+5. [Step-by-Step Tutorial](Step-By-Step-Tutorial)
