@@ -1,12 +1,32 @@
 ## Creating a new behavior tree
-Any given behavior tree is specified as a JSON asset in the module's `assets/behaviors` folder, with the `.behavior` extension.
+Any given behavior tree is specified as a JSON asset in the module's `assets/behaviors` folder, with the `.behavior` extension:
+
+[[images/Building-A-Behavior-Tree/behavior-tree-folder.png]]
 
 
 To create a new tree, just create a `<name>.behavior` file in your module's  `assets/behaviors` folder and open it in your favorite editor.
 
 
 ## Tree file structure
-The actual tree definition files have a very simple structure: essentially, the `.behavior` file only represents the definition of the root (top-most) TreeNode, with all of its children / arguments, recursively.
+The actual tree definition files have a very simple structure: essentially, the `.behavior` file only represents the definition of the root (top-most) TreeNode, with all of its children / arguments, recursively. As an example, this is how the file `still.behavior` (originally from the `WildAnimalsMadness` module) is structured:
+
+```yaml
+{
+  sequence:[
+  {
+    animation : {
+      play: "engine:Stand.animationPool",
+      loop: "engine:Stand.animationPool"
+    }
+  },
+  {
+    sleep : {
+      time : 3
+    }
+  }
+  ]
+}
+```
 
 ### Nodes - the building blocks
 Every TreeNode is required to have a `name`. That name is pre-defined for the logic / flow control nodes and some special nodes - a reference of which is [here](Flow-Control-Nodes) - and every Action and Decorator node has its name specified by the `name` field in its `BehaviorAction` annotation - more on that [here](Tree-Nodes).
