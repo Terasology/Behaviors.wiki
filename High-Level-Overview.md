@@ -3,7 +3,7 @@ Here you can find an overview of some of the inner workings of the Behavior syst
 In Terasology, the Behavior system is composed of:
 
 - A `Behavior` component, used for associating entities with behaviors;
-- Two components associated with groups, `GroupTag` and `HiveMind`;
+- Two components associated with groups, `GroupTag` and `GroupMind`;
 - An implementation of behavior trees and their related mechanisms (used to describe the behavior of an entity or a group of entities);
 - A decorated entity called `Actor`, used to facilitate the process of adding behaviors to a given entity;
 - An asset mechanism for loading `.behavior` and `.group` from the assets structure (on disk); and
@@ -18,11 +18,15 @@ The `Behavior` component is used to associate an existing behavior with an entit
 - A `BehaviorTree`, deserialized from a behavior file; and
 - An `Interpreter`, responsible for evaluating the behavior tree.
 
-The `GroupTag` component is used to assign an entity or creature to a group. Also, the `HiveMind` component is used in conjunction with `GroupTag` in specific group-related scenarios, where it's necessary that all entities within a group possess not only the same behavior tree, but also the same behavior states (acting in unison). For mor details on how the group mechanism works please see [this link](Groups). 
+The `GroupTag` component is used to assign an entity or creature to a group. Also, the `GroupMind` component is used in conjunction with `GroupTag` in specific group-related scenarios, where it's necessary that all entities within a group possess not only the same behavior tree, but also the same behavior states (acting in unison). For mor details on how the group mechanism works please see [this link](Groups). 
 
 ## Behavior trees
 
-Behavior trees are the structures used to describe the behavior of an entity within the game. A behavior is a pre-defined set of actions performed by an entity, triggered by specific conditions or events. Behaviors can be related to movement (animals wandering in an open field) or more complex actions (searching for water sources to fulfill a specific need). Behavior trees are composed of objects implementing the `TreeNode` interface. There are composite nodes, action nodes and decorators, but in an effort not to duplicate information too much, [here's a link](Tree-Nodes) to the part of the wiki that explains the `TreeNode` interface in detail. 
+Behavior trees are the structures used to describe the behavior of an entity within the game. A behavior is a pre-defined set of actions performed by an entity, triggered by specific conditions or events. Behaviors can be related to movement (animals wandering in an open field) or more complex actions (searching for water sources to fulfill a specific need). A graphical illustration of a typical behavior tree is shown below:
+
+[[images/High-Level-Overview/bt.png]]
+
+Behavior trees are composed of different _nodes_, which determine if the behavior will be performed sequentially, or if it will be subject to any conditions, etc. The illustration above has _sequential_ nodes (right arrows), determining that everything below them will happen in a sequence (from left to right), and _condition_ nodes (question marks), determining that everything below them will happen (in sequence) only if a determined condition is satisfied. In Terasology, nodes are objects implementing the `TreeNode` interface. There are composite nodes, action nodes and decorators, but in an effort not to duplicate information too much, [here's a link](Tree-Nodes) to the part of the wiki that explains the `TreeNode` interface in detail. 
 
 Every `Actor` instance (see description below) has an associated `Interpreter`. That interpreter uses a `BehaviorTreeRunner` (currently `DefaultBehaviorTreeRunner` as we aren't using the bytecode/ASM parts of the system) to work on the given tree - there is a `BehaviorTreeRunner` for every given Actor.
 What's important is the `BehaviorTree` is a data class; it provides the underlying tree data, but it's shared between Actors, using the Intepreter/BehaviorTreeRunner combo.
