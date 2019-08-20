@@ -126,6 +126,90 @@ public class ChangeSpeedAction extends BaseAction {
 }
 ```
 
+## Using Groups
+
+We can use our newly created behavior (or any existing other) with groups. There are different behavioral scenarios where groups can be used - if you don't know how they work yet, please check [this page](Groups).
+
+### Creating groups
+
+First - let us consider that you just want to identify a group of entities. You can do that either by pre-assigning a group to all entities of the same type, or you can do that in-game (according to a specific system logic). In the case you want all entities of the same type to be identified as members of the same group, just include the `GroupTag` compnent in their `.prefab` file: 
+
+```yaml
+"GroupTag" : {
+     "groups" : [ "<your-group-name>" ]
+   }
+```
+
+Or - you can do it in your system logic:
+
+```java
+for (EntityRef entityRef : entityCollectionFromYourCriteria) {
+            GroupTagComponent groupTag = new GroupTagComponent();
+            groupTag.groupLabel = "<your-group-name>";
+            entityRef.saveComponent(groupTag);
+
+        }
+```
+
+You can then retrieve all entities belonging to `<your-group-name>` using the same `GroupTag` component:
+
+```java
+for (EntityRef entityRef : entityManager.getEntitiesWith(GroupTagComponent.class)) {
+            if (entityRef.getComponent(GroupTagComponent.class).groups.contains("<your-group-name>")) {
+                //do stuff
+            }
+        }
+```
+
+### Assigning group behavior
+
+Now that you have a group, let us assume that you want to assign your newly created `<your-module>:basicStray` behavior to all members of this group. Assuming that your entity does not have a previous behavior, the simplest way is to hard-code it in your system logic:
+
+```java
+for (EntityRef entityRef : entityManager.getEntitiesWith(GroupTagComponent.class)) {
+            if (entityRef.getComponent(GroupTagComponent.class).groups.contains("<your-group-name>")) {
+              BehaviorTree groupBT = assetManager.getAsset("<your-module>:basicStray", BehaviorTree.class).get();
+
+              BehaviorComponent behaviorComponent = new BehaviorComponent();
+              behaviorComponent.tree = groupBT;
+              behaviorComponent.interpreter = new Interpreter(new Actor(entityRef));
+              behaviorComponent.interpreter.setTree(groupBT);
+
+              entityRef.saveComponent(behaviorComponent);
+
+            }
+        }
+``` 
+
+It might be the case, however, that our entity _has_ a previous behavior - and not only that, but you don't want to lose it (neither the behavior state associated with it). You can save both the original entity's behavior and its state using the `GroupTag` component:
+
+```java
+for (EntityRef entityRef : entityManager.getEntitiesWith(GroupTagComponent.class)) {
+            if (entityRef.getComponent(GroupTagComponent.class).groups.contains("<your-group-name>")) {
+              //saving the original behavior
+              BehaviorComponent behaviorComponent = entityRef.getComponent(BehaviorComponent.class);
+
+              GroupTagComponent groupTagComponent = entityRef.getComponent(GroupTagComponent.class);
+
+              groupTagComponent.backupBT = behaviorComponent.tree;
+              groupTagComponent.backupRunningState = new Interpreter(behaviorComponent.interpreter);
+              entityRef.saveComponent(groupTagComponent);
+
+              //assigning a new behavior
+              BehaviorTree groupBT = assetManager.getAsset("<your-module>:basicStray", BehaviorTree.class).get();
+
+              behaviorComponent.tree = groupBT;
+              behaviorComponent.interpreter = new Interpreter(new Actor(entityRef));
+              behaviorComponent.interpreter.setTree(groupBT);
+
+              entityRef.saveComponent(behaviorComponent);
+
+            }
+        }
+``` 
+
+It is important to notice that if you have multiple groups and related group behaviors, it would be a good idea to use `.group` files. This will allow you to programatically assign different behaviors to different groups in your system logic. For more information on how to create `.group` files please click [here](Groups).
+
 ## Other examples
 
-For more examples of behaviors used in modules, please check [our curated list](Pre-made-Behaviors-and-Nodes).
+For more examples of behaviors used in modules, please check [our curated list](Pre-made-Behaviors-and-Nodes). Also - a complete example of using groups in different scenarios can be found in the [WildAnimalMadness](https://github.com/Terasology/WildAnimalsMadness/) module.

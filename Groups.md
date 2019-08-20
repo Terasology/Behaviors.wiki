@@ -74,4 +74,4 @@ Using the group components in Terasology means identifying which of the three sc
 
 - Scenario 3: in this case entities belonging to a group need to behave in unison. This can be achieved by electing a leader within the group, or by creating an invisible super-entity that will determine the group behavior. Regardless of how it is created, the leader or super-entity will need the `GroupMind` component. 
 
-A complete example of usage for each of the cases can be found in the [WildAnimalMadness](https://github.com/Terasology/WildAnimalsMadness/) module, which was specifically build as a showcase for the scenarios described above.
+A complete example of usage for each of the cases can be found in the [WildAnimalMadness](https://github.com/Terasology/WildAnimalsMadness/) module, which was specifically build as a showcase for the scenarios described above. You can also check the [step-by-step tutorial](Step-By-Step-Tutorial) for a quick overview on how to use groups in your module.
