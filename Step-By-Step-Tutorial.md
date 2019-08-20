@@ -211,5 +211,4 @@ for (EntityRef entityRef : entityManager.getEntitiesWith(GroupTagComponent.class
 It is important to notice that if you have multiple groups and related group behaviors, it would be a good idea to use `.group` files. This will allow you to programatically assign different behaviors to different groups in your system logic. For more information on how to create `.group` files please click [here](Groups).
 
 ## Other examples
-
-For more examples of behaviors used in modules, please check [our curated list](Pre-made-Behaviors-and-Nodes). Also - a complete example of using groups in different scenarios can be found in the [WildAnimalMadness](https://github.com/Terasology/WildAnimalsMadness/) module.
+There is a case study on creating a module and adding behavior to creatures in a group [here](Case-Study).  Also - a complete example of using groups in different scenarios can be found in the [WildAnimalMadness](https://github.com/Terasology/WildAnimalsMadness/) module. For more examples of behaviors used in modules, please check [our curated list](Pre-made-Behaviors-and-Nodes).
