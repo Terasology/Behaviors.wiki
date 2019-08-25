@@ -8,7 +8,7 @@ To create a new tree, just create a `<name>.behavior` file in your module's  `as
 
 
 ## Tree file structure
-The actual tree definition files have a very simple structure: essentially, the `.behavior` file only represents the definition of the root (top-most) TreeNode, with all of its children / arguments, recursively. As an example, this is how the file `still.behavior` (originally from the `WildAnimalsMadness` module) is structured:
+The actual tree definition files have a very simple structure: essentially, the `.behavior` file only represents the definition of the root (top-most) TreeNode, with all of its children/arguments, recursively. As an example, this is how the file `still.behavior` (originally from the `WildAnimalsMadness` module) is structured:
 
 ```yaml
 {
@@ -84,7 +84,7 @@ success
 
 
 ### A note on quotes and JSON
-While the JSON standard disallows keys not wrapped in double quotations, our GSON / deserialization implementation for the most part doesn't care - at least in terms of behavior tree files.
+While the JSON standard disallows keys not wrapped in double quotations, our GSON / deserialization implementation for the most part doesn't care about it - at least in terms of behavior tree files.
 This means that this:  
 ```yaml
 {

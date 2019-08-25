@@ -13,12 +13,12 @@ More details on each of the parts can be found below:
 
 ## Components
 
-The `Behavior` component is used to associate an existing behavior with an entity or creature. Behaviors are structured as [behavior trees](Behavior-Trees), and are loaded as assets from [behavior files](Building-a-Behavior-Tree) (`.behavior`). This component holds two different objects:
+The `Behavior` component is used to associate an existing behavior with an entity or creature. Behaviors are structured as [behavior trees](Behavior-Trees) and are loaded as assets from [behavior files](Building-a-Behavior-Tree) (`.behavior`). This component holds two different objects:
 
 - A `BehaviorTree`, deserialized from a behavior file; and
 - An `Interpreter`, responsible for evaluating the behavior tree.
 
-The `GroupTag` component is used to assign an entity or creature to a group. Also, the `GroupMind` component is used in conjunction with `GroupTag` in specific group-related scenarios, where it's necessary that all entities within a group possess not only the same behavior tree, but also the same behavior states (acting in unison). For mor details on how the group mechanism works please see [this link](Groups). 
+The `GroupTag` component is used to assign an entity or creature to a group. Also, the `GroupMind` component is used in conjunction with `GroupTag` in specific group-related scenarios, where all entities within a group must possess not only the same behavior tree but also the same behavior states (acting in unison). For more details on how the group mechanism works please see [this link](Groups). 
 
 ## Behavior trees
 
@@ -26,12 +26,12 @@ Behavior trees are the structures used to describe the behavior of an entity wit
 
 [[images/High-Level-Overview/bt.png]]
 
-Behavior trees are composed of different _nodes_, which determine if the behavior will be performed sequentially, or if it will be subject to any conditions, etc. The illustration above has _sequential_ nodes (right arrows), determining that everything below them will happen in a sequence (from left to right), and _condition_ nodes (question marks), determining that everything below them will happen (in sequence) only if a determined condition is satisfied. In Terasology, nodes are objects implementing the `TreeNode` interface. There are composite nodes, action nodes and decorators, but in an effort not to duplicate information too much, [here's a link](Tree-Nodes) to the part of the wiki that explains the `TreeNode` interface in detail. 
+Behavior trees are composed of different _nodes_, which determine if the behavior will be performed sequentially, or if it will be subject to any conditions, etc. The illustration above has _sequential_ nodes (right arrows), determining that everything below them will happen in a sequence (from left to right), and _condition_ nodes (question marks), determining that everything below them will happen (in sequence) only if a determined condition is satisfied. In Terasology, nodes are objects implementing the `TreeNode` interface. There are composite nodes, action nodes, and decorators, but in an effort not to duplicate information too much, [here's a link](Tree-Nodes) to the part of the wiki that explains the `TreeNode` interface in detail. 
 
 Every `Actor` instance (see description below) has an associated `Interpreter`. That interpreter uses a `BehaviorTreeRunner` (currently `DefaultBehaviorTreeRunner` as we aren't using the bytecode/ASM parts of the system) to work on the given tree - there is a `BehaviorTreeRunner` for every given Actor.
-What's important is the `BehaviorTree` is a data class; it provides the underlying tree data, but it's shared between Actors, using the Intepreter/BehaviorTreeRunner combo.
+What's important is the `BehaviorTree` is a data class; it provides the underlying tree data, but it's shared between Actors, using the Interpreter/BehaviorTreeRunner combo.
 
-Both `BehaviorTree` and `Interpreter` can also be instantiated and assigned to an entity during gameplay (for example, when entities join a group and must adopt a different behavior). In this case, the `BehaviorTree` instance is replaced by a new one, while the `Interpreter` can be created as a new instance or it can be replaced by another existing instance (this is particularly important in cases where an entity must not only assume the new behavior, but also have its state placed in a specific point within the behavior tree).
+Both `BehaviorTree` and `Interpreter` can also be instantiated and assigned to an entity during gameplay (for example, when entities join a group and must adopt a different behavior). In this case, the `BehaviorTree` instance is replaced by a new one, while the `Interpreter` can be created as a new instance or it can be replaced by another existing instance (this is particularly important in cases where an entity must not only assume the new behavior but also have its state placed in a specific point within the behavior tree).
 
 ## `Actor`
 The Actor is a decorated Entity, a class that facilitates adds Behavior related functionality to a given Entity. It represents an entity with a behavior.
@@ -44,7 +44,7 @@ Important parts of the Actor class:
 
 Other important parts of the Actor class are: 
 
-- DataMap functionality (Map<Integer, Object> `dataMap`): used by every Behavior Node to manipulate its stateful information, so the Nodes themselves can be stateless / reusable. The `id` arguments used in its related `getValue()` and `setValue()` methods are the tree-unique IDs of the Nodes.
+- DataMap functionality (Map<Integer, Object> `dataMap`): used by every Behavior Node to manipulate its stateful information, so the Nodes themselves can be stateless/reusable. The `id` arguments used in its related `getValue()` and `setValue()` methods are the tree-unique IDs of the Nodes.
 
 - `Map<String, Object> blackboard`: used to facilitate inter-node communication. While in `dataMap` every node has its own little corner where it stores its info, `blackboard` is the shared space where nodes can co-ordinate any higher level stateful goals.
 

@@ -1,6 +1,6 @@
 This page serves as a super quick summary of the main points of the Behavior system. The details of each part are detailed on their respective pages (check out the menu on the right).
 
-For the purposes of this tutorial we'll assume you have an entity / creature you want to bring to life. If you don't, check out [this tutorial](https://github.com/Terasology/TutorialAssetSystem/wiki/Add-New-Creature) to learn how to create one.
+For this tutorial, we'll assume you have an entity/creature you want to bring to life. If you don't, check out [this tutorial](https://github.com/Terasology/TutorialAssetSystem/wiki/Add-New-Creature) to learn how to create one.
 
 ## Behavior trees
 
@@ -10,7 +10,7 @@ In Terasology, a behavior tree is described in a JSON-like file, which contains 
 
 ## Assigning a Behavior to an entity
 
-In order to possess a behavior, an entity must have a `Behavior` component referring to an existing behavior tree. To specify the behavior tree your entity will use, go into its `.prefab` file, and find (or create) the `Behavior` entry in the JSON.
+To possess a behavior, an entity must have a `Behavior` component referring to an existing behavior tree. To specify the behavior tree your entity will use, go into its `.prefab` file, and find (or create) the `Behavior` entry in the JSON.
 
 The correct format is:
 ```json
