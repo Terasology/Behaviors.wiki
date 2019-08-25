@@ -44,3 +44,7 @@ Behaviors can also be used by groups of entities. Similarly to behaviors, a grou
 ## GUI editor
 
 Behavior trees can also be created or edited through the use of the Behavior GUI editor. The GUI editor is currently unstable, but its latest version can be accessed in-game through the `F5` key. At this moment, we recommend that you edit your `.behavior` files directly.
+
+## Examples
+
+If you want to learn how to build your own behavior, please check [this link](Step-By-Step-Tutorial). Also - if you want to start by learning how you can reuse existing code by modifying existing behaviors and adapting it to your scenario - there's a case study about it available [here](Case-Study).

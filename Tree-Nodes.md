@@ -36,7 +36,7 @@ Action and Decorator nodes are what most creators will be concerned with, in ter
 
 Actions and Decorators are loaded dynamically using the `@BehaviorAction` annotation.
 
-An in-depth look at Actions, Decorators and how to use them is here: [Action Nodes, Decorators](Actions-Nodes-Decorators).  
+An in-depth look at Actions, Decorators and how to use them is here: [Action Nodes, Decorators](Action-Nodes-Decorators).  
 
 
 ## A note on state

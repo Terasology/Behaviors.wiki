@@ -10,5 +10,5 @@ Contents:
 - [Building a Behavior tree](Building-a-Behavior-Tree)
 - [Pre-made Behaviors and Nodes](Pre-made-Behaviors-and-Nodes)
 - [Step-by-Step Tutorial](Step-By-Step-Tutorial)
-   - [Case Study](Case-Study)
+- [Case Study](Case-Study)
 
