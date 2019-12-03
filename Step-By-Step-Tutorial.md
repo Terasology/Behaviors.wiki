@@ -1,4 +1,4 @@
-This page shows how to create a behavior from scratch. It is highly adviseable that you understand how Terasology's behavior system works - it is explained [here](High-Level-Overview).
+This page shows how to create a behavior from scratch. It is highly advisable that you understand how Terasology's behavior system works - it is explained [here](High-Level-Overview).
 
 ## Getting started
 
@@ -10,7 +10,7 @@ The first thing to do is to model what your creature is supposed to do. Let's sa
 - Stay at the new location for a couple of seconds;
 - Do it gain.
 
-You will (eventually) find that this is pretty much what the `stray` behavior does: the creture walks around the field, moving from one spot to another from time to time. Now - assuming that you already know about Terasology's behavior system, you also know that we will need to represent this behavior as a _behavior tree_. This is what it looks like:
+You will (eventually) find that this is pretty much what the `stray` behavior does: the creature walks around the field, moving from one spot to another from time to time. Now - assuming that you already know about Terasology's behavior system, you also know that we will need to represent this behavior as a _behavior tree_. This is what it looks like:
 
 [[images/Step-By-Step-Tutorial/first-bt.png]]
 
@@ -84,7 +84,7 @@ Now that you already have your behavior tree, let's represent it using a `.behav
 
 It is true that the behavior file was already created - but what should you do about the actual, well, actions? In the case of moving the creature we used an existing behavior tree, which uses actions that are already implemented, etc. But there's still the matter of changing the speed multiplier in the `CharacterMovement` component.
 
-You can find more about developing within the Terasology envinronment [here](https://github.com/MovingBlocks/Terasology/wiki/Developing-Modules) - but for now, we only need to create an action. After [setting up your development environment](https://github.com/MovingBlocks/Terasology/wiki/Preparing-an-Engine-Workspace):
+You can find more about developing within the Terasology environment [here](https://github.com/MovingBlocks/Terasology/wiki/Developing-Modules) - but for now, we only need to create an action. After [setting up your development environment](https://github.com/MovingBlocks/Terasology/wiki/Preparing-an-Engine-Workspace):
 
 - Go to your source package folder;
 - Create a sub-package (sub-folder) called `actions`;
@@ -96,8 +96,8 @@ If you created your module using `groovyw` (or if you are modifying an existing 
 
 We won't go through all the development points of an action - you can check existing examples in different modules. However, here are a few important points:
 
-- Any action must extend the `BaseAction` class, overriding the `modify` method to retorn the appropriate behavior state after its execution.
-- The `BehaviorAction` annotation specifies the action name referred in the `.behavior` file. **Tehy must be one and the same**, otherwise you will get a compilation error.
+- Any action must extend the `BaseAction` class, overriding the `modify` method to return the appropriate behavior state after its execution.
+- The `BehaviorAction` annotation specifies the action name referred in the `.behavior` file. **They must be one and the same**, otherwise you will get a compilation error.
 - Any action parameters used in the `.behavior` file must be declared as a private field in the class implementation.
 
 With that in mind, here's a simple implementation of the action `changeSpeed`:
@@ -132,7 +132,7 @@ We can use our newly created behavior (or any existing other) with groups. There
 
 ### Creating groups
 
-First - let us consider that you just want to identify a group of entities. You can do that either by pre-assigning a group to all entities of the same type, or you can do that in-game (according to a specific system logic). In the case you want all entities of the same type to be identified as members of the same group, just include the `GroupTag` compnent in their `.prefab` file: 
+First - let us consider that you just want to identify a group of entities. You can do that either by pre-assigning a group to all entities of the same type, or you can do that in-game (according to a specific system logic). In the case you want all entities of the same type to be identified as members of the same group, just include the `GroupTag` component in their `.prefab` file: 
 
 ```yaml
 "GroupTag" : {
