@@ -29,7 +29,7 @@ The actual tree definition files have a very simple structure: essentially, the 
 ```
 
 ### Nodes - the building blocks
-Every TreeNode is required to have a `name`. That name is pre-defined for the logic / flow control nodes and some special nodes - a reference of which is [here](Flow-Control-Nodes) - and every Action and Decorator node has its name specified by the `name` field in its `BehaviorAction` annotation - more on that [here](Tree-Nodes).
+Every TreeNode is required to have a `name`. That name is pre-defined for the logic / flow control nodes and some special nodes - a reference of which is [here](https://github.com/Terasology/Behaviors/wiki/Control-Flow-Nodes) - and every Action and Decorator node has its name specified by the `name` field in its `BehaviorAction` annotation - more on that [here](Tree-Nodes).
 
 This `name` represents any and every Node in the JSON defining the tree.   
 
