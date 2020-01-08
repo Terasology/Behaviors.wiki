@@ -54,7 +54,7 @@ Now that you already have your behavior tree, let's represent it using a `.behav
 
       sequence : [
         {
-          set_speed : { speedMultiplier: 0.5 }
+          change_speed : { speedMultiplier: 0.5 }
         },
         {
           lookup: { tree: "Behaviors:doRandomMove" }
