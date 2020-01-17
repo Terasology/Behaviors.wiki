@@ -8,15 +8,15 @@ The first thing to do is to model what your creature is supposed to do. Let's sa
 
 - Go from where it stands to another location;
 - Stay at the new location for a couple of seconds;
-- Do it gain.
+- Do it again.
 
 You will (eventually) find that this is pretty much what the `stray` behavior does: the creature walks around the field, moving from one spot to another from time to time. Now - assuming that you already know about Terasology's behavior system, you also know that we will need to represent this behavior as a _behavior tree_. This is what it looks like:
 
 [[images/Step-By-Step-Tutorial/first-bt.png]]
 
-The right arrow in the picture represents a _sequence_ node, and the red containers represent the _ actions_ that will be executed. This is, of course, a very simplified view of our behavior tree. For example, let's assume that you are using a creature that already possesses a movement-related component, such as the ones you'll find in the [Wild Animals module](https://github.com/Terasology/WildAnimals/). In this case, in order to initiate/end the creature's movement, it is necessary to alter its speed: when the creature is moving, is possesses a speed greater than zero. Similarly, when the creature stops its speed is set to zero. 
+The right arrow in the picture represents a _sequence_ node, and the red containers represent the _actions_ that will be executed. This is, of course, a very simplified view of our behavior tree. For example, let's assume that you are using a creature that already possesses a movement-related component, such as the ones you'll find in the [Wild Animals module](https://github.com/Terasology/WildAnimals/). In this case, in order to initiate/end the creature's movement, it is necessary to alter its speed: when the creature is moving, is possesses a speed greater than zero. Similarly, when the creature stops its speed is set to zero. 
 
-In the Wild Animals module the creature's movement can be controlled through the `CharacterMovement` component. Here's how it looks like in the creature's prefab (we are using the `deer.prefab` file as an example - you can find it in Wild Animals' asset folder):
+In the Wild Animals module, the creature's movement can be controlled through the `CharacterMovement` component. Here's how it looks like in the creature's prefab (we are using the `deer.prefab` file as an example - you can find it in Wild Animals' asset folder):
 
 ```json
 "CharacterMovement" : {
@@ -39,7 +39,7 @@ Observe that we have two different actions here:
 - One action that changes the speed multiplier of the `CharacterMovement` component; and
 - One action that actually tells the creature to move from one place to another.
 
-Part of the beauty of the beauty of using behavior trees is that you can _reuse_ other existing behavior trees. To illustrate that - and for the sake of simplicity - let's reuse an existing behavior tree associated with the movement action. In the `Behaviors` [module](https://github.com/Terasology/Behaviors) there is a behavior tree that does exactly that: moves the creature from a spot to a new, random one. This behavior tree is called `doRandomMove`. So let's use it - the only requisite is that the `Behaviors` module is listed as a dependency of the module you are currently working on (check the [module development guide](https://github.com/MovingBlocks/Terasology/wiki/Developing-Modules) for more details on how to add dependencies in your modules). Your new behavior tree should look like this: 
+Part of the beauty of using behavior trees is that you can _reuse_ other existing behavior trees. To illustrate that - and for the sake of simplicity - let's reuse an existing behavior tree associated with the movement action. In the `Behaviors` [module](https://github.com/Terasology/Behaviors) there is a behavior tree that does exactly that: moves the creature from a spot to a new, random one. This behavior tree is called `doRandomMove`. So let's use it - the only requisite is that the `Behaviors` module is listed as a dependency of the module you are currently working on (check the [module development guide](https://github.com/MovingBlocks/Terasology/wiki/Developing-Modules) for more details on how to add dependencies in your modules). Your new behavior tree should look like this: 
 
 [[images/Step-By-Step-Tutorial/third-bt.png]]
 
@@ -82,7 +82,7 @@ Now that you already have your behavior tree, let's represent it using a `.behav
 
 ## Actions
 
-It is true that the behavior file was already created - but what should you do about the actual, well, actions? In the case of moving the creature we used an existing behavior tree, which uses actions that are already implemented, etc. But there's still the matter of changing the speed multiplier in the `CharacterMovement` component.
+It is true that the behavior file was already created - but what should you do about the actual, well, actions? In the case of moving the creature, we used an existing behavior tree, which uses actions that are already implemented, etc. But there's still the matter of changing the speed multiplier in the `CharacterMovement` component.
 
 You can find more about developing within the Terasology environment [here](https://github.com/MovingBlocks/Terasology/wiki/Developing-Modules) - but for now, we only need to create an action. After [setting up your development environment](https://github.com/MovingBlocks/Terasology/wiki/Preparing-an-Engine-Workspace):
 
