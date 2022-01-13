@@ -11,6 +11,7 @@ Here's a reference of the logic nodes with their respective functions:
 
 - [Special nodes](#special-nodes)
   - [Lookup](#lookup-lookup)
+  - [Log](#log)
 - [Composite nodes](#composite-nodes)
   - [Sequence](#sequence-sequence)
   - [Selector](#selector-selector)
@@ -40,7 +41,20 @@ Here's a reference of the logic nodes with their respective functions:
 
 `FAILURE`: when the tree finishes with `FAILURE`.
 
+### Log
+Logs a message
 
+Example:
+```
+sequence: [
+  {
+    log: {
+      message: "walk to target"
+    }
+  },
+  ...
+]
+```
 
 
 ## Composite nodes
