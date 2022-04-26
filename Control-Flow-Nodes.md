@@ -84,7 +84,7 @@ Each of these nodes takes their children in arguments in this form:
 Evaluates the children one by one, left to right..
 Once a child finishes with `SUCCESS`, starts the next child.
 
-`SUCCESS`: when all children finish with `SUCCESS`.
+`SUCCESS`: when all children finished with `SUCCESS`.
 
 `FAILURE`: as soon as a child finishes with `FAILURE`.
 
@@ -96,7 +96,7 @@ If you want the dynamic re-evaluation, use [DynamicSelector](#dynamicselector-dy
 
 `SUCCESS`: as soon as a child finishes with `SUCCESS`.
 
-`FAILURE`: when all children finish with `FAILURE`.
+`FAILURE`: when all children finished with `FAILURE`.
 
 ### DynamicSelector `dynamic`
 Works like a Selector, but with each tick re-evaluates all children that have previously returned `FAILURE` or are currently `RUNNING`, making it useful for branching logic, when the top-level children are condition nodes of some description.
@@ -105,14 +105,14 @@ More on this here: [Responding to outside changes](Responding-to-Outside-Changes
 
 `SUCCESS`: as soon as a child finishes with `SUCCESS`.
 
-`FAILURE`: when all children have finished with `FAILURE`.
+`FAILURE`: when all children finished with `FAILURE`.
 
 ### Parallel `parallel`
 All children are evaluated in parallel.
 
-`SUCCESS`: when all children finish with `SUCCESS`.
+`SUCCESS`: when all children finished with `SUCCESS`.
 
-`FAILURE`, when one child finishes with `FAILURE`.
+`FAILURE`: as soon as a child finishes with `FAILURE`.
 
 
 ## Decorator nodes
@@ -139,17 +139,17 @@ is a completely valid definition.
 
 Runs the child node a set number of times.
 
-`SUCCESS`: when child finishes with `SUCCESS` n times.
+`SUCCESS`: when the child finishes with `SUCCESS` the n-th time in a row.
 
-`FAILURE`: as soon as child finishes with `FAILURE`.
+`FAILURE`: as soon as the child finishes with `FAILURE`.
 
 ### Invert `invert`
 Returns the inverse of the state returned by the child.
 Doesn't change `RUNNING`.
 
-`SUCCESS`: when child returns `FAILURE`.
+`SUCCESS`: when the child finishes with `FAILURE`.
 
-`FAILURE`: when child returns `SUCCESS`.
+`FAILURE`: when the child finishes with `SUCCESS`.
 
 
 ### Loop `loop`
@@ -168,9 +168,16 @@ it'll return `RUNNING` for the duration specified in its argument.
 #### Parameters
  - `time` - the time to use for the timer in seconds (e.g. `time: 10.0`).
 
+Without child:
 
-`SUCCESS`: as soon as child finishes with `SUCCESS`, or upon timer ending if no child specified.
+`RUNNING`: while the timer is running.
 
-`RUNNING`: if the timer and child are currently running
+`SUCCESS`: as soon as timer ended.
 
-`FAILURE`: when the timer ends with a child present, or when child finishes with `FAILURE`.
+With child:
+
+`RUNNING`: while the child is `RUNNING`.
+
+`SUCCESS`: when the child finishes with `SUCCESS`.
+
+`FAILURE`: when the child finishes with `FAILURE`.
