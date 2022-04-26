@@ -103,7 +103,7 @@ Works like a Selector, but re-evaluates all children that have previously return
 
 More on this here: [Responding to outside changes](Responding-to-Outside-Changes)
 
-`SUCCESS`: as soon as a child finishes `SUCCESS`.
+`SUCCESS`: as soon as a child finishes with `SUCCESS`.
 
 `FAILURE`: when all children have finished with `FAILURE`.
 
@@ -112,7 +112,7 @@ All children are evaluated in parallel.
 
 `SUCCESS`: when all children finish with `SUCCESS`.
 
-`FAILURE`, when one child returns `FAILURE`.
+`FAILURE`, when one child finishes with `FAILURE`.
 
 
 ## Decorator nodes
