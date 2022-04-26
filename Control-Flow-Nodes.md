@@ -99,7 +99,7 @@ If you want the dynamic re-evaluation, use [DynamicSelector](#dynamicselector-dy
 `FAILURE`: when all children finish with `FAILURE`.
 
 ### DynamicSelector `dynamic`
-Works like a Selector, but re-evaluates all children that have previously returned `FAILURE` with each tick, making it useful for branching logic, when the top-level children are condition nodes of some description.
+Works like a Selector, but with each tick re-evaluates all children that have previously returned `FAILURE` or are currently `RUNNING`, making it useful for branching logic, when the top-level children are condition nodes of some description.
 
 More on this here: [Responding to outside changes](Responding-to-Outside-Changes)
 
